@@ -1,0 +1,6 @@
+name: escalatormc
+version: '1.0'
+main: net.harupiza.escalatormc.Escalatormc
+api-version: '1.21'
+authors: [ fhrk_ ]
+website: https://fhrk-78.github.io/
