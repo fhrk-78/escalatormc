@@ -1,10 +1,17 @@
 plugins {
     kotlin("jvm") version "2.1.20-Beta1"
     id("com.github.johnrengelman.shadow") version "8.1.1"
+    id("xyz.jpenilla.run-paper") version "3.0.2"
 }
 
 group = "net.harupiza"
 version = "1.0"
+
+tasks {
+    runServer {
+        minecraftVersion("1.21")
+    }
+}
 
 repositories {
     mavenCentral()
