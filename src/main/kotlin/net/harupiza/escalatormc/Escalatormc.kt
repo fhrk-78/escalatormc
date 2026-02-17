@@ -74,12 +74,18 @@ class Escalatormc(
         movePlayerToLocation(event.player, toLocation, second)
     }
 
-    private fun movePlayerToLocation(player: Player, targetLocation: Location, totalTimeSeconds: Double) {
+    private fun movePlayerToLocation(player: Player, _targetLocation: Location, totalTimeSeconds: Double) {
         val scheduler: BukkitScheduler = Bukkit.getScheduler()
         var taskId = -1
         taskId = scheduler.scheduleSyncRepeatingTask(this, object : Runnable {
+            var targetLocation = _targetLocation
             val distance = player.location.distance(targetLocation)
             var elapsedTime = 0.0
+
+            init {
+                player.setGravity(false)
+                if (player.location.y < targetLocation.y) targetLocation.y += 0.5
+            }
 
             override fun run() {
                 if ((round(player.location.x) == round(targetLocation.x) &&
@@ -89,19 +95,17 @@ class Escalatormc(
                     targetLocation.yaw = player.location.yaw
                     targetLocation.pitch = player.location.pitch
                     player.teleport(targetLocation)
+                    player.setGravity(true)
                     scheduler.cancelTask(taskId)
                     return
                 }
 
                 val currentLocation = player.location
                 val direction = targetLocation.toVector().subtract(currentLocation.toVector()).normalize()
-                val newLocation = currentLocation.clone().add(direction.multiply(distance / totalTimeSeconds / 20))
-
-                player.teleport(newLocation)
+                player.velocity = direction.multiply(distance / totalTimeSeconds / 20)
 
                 elapsedTime += 1.0 / 20.0
             }
         }, 0, 1)
-
     }
 }
