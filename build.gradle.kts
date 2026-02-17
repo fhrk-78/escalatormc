@@ -5,7 +5,7 @@ plugins {
 }
 
 group = "net.harupiza"
-version = "1.0"
+version = "1.1"
 
 tasks {
     runServer {
